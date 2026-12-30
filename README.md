@@ -6,7 +6,7 @@
 [![GitLab CI](https://img.shields.io/badge/GitLab%20CI-16.0%2B-orange.svg)](https://docs.gitlab.com/ee/ci/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-RollingUpdate-blue.svg)](https://kubernetes.io)
 
-A turnkey enterprise-grade GitLab CI/CD pipeline template engineered for multi-tier branch caching, secure Docker-in-Docker (DinD) layer caching, automated DevSecOps security scanning, staging environment delivery, and manual approval-gated production rollouts with instant rollback capabilities.
+A multi-stage GitLab CI/CD pipeline template with Docker-in-Docker (DinD) builds, security scanning, a minimal sample Node.js app (`src/server.js`, `Dockerfile`), staging delivery, and manual approval-gated production rollouts with rollback. All `|| echo` / `|| true` failure masks are removed so failed checks, builds, or deployments properly fail the pipeline.
 
 ---
 

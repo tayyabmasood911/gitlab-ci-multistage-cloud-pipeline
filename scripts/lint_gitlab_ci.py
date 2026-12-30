@@ -19,11 +19,18 @@ def main():
         sys.exit(1)
 
     with open(CI_FILE, "r", encoding="utf-8") as f:
-        try:
-            data = yaml.safe_load(f)
-        except Exception as e:
-            print(f"[FAIL] YAML Syntax error: {e}", file=sys.stderr)
+        raw = f.read()
+    for forbidden in ("|| echo", "|| true"):
+        if forbidden in raw:
+            print(f"[FAIL] Forbidden failure mask '{forbidden}' found in {CI_FILE}.", file=sys.stderr)
             sys.exit(1)
+    print("[PASS] No '|| echo' or '|| true' failure masks found.")
+
+    try:
+        data = yaml.safe_load(raw)
+    except Exception as e:
+        print(f"[FAIL] YAML Syntax error: {e}", file=sys.stderr)
+        sys.exit(1)
 
     stages = data.get("stages", [])
     print(f"[*] Detected Pipeline Stages: {stages}")
